@@ -11,6 +11,15 @@ interface ProductCardProps {
 
 export function ProductCard({ product, priority = false }: ProductCardProps) {
   const primaryImage = product.images.find((img) => img.isPrimary) ?? product.images[0];
+  const productNameAndModel = [product.name, product.modelName]
+    .filter(Boolean)
+    .join(" ");
+  const normalizeDescription = (value: string) =>
+    value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const shortDescription = product.shortDescription?.trim();
+  const showShortDescription =
+    shortDescription &&
+    normalizeDescription(shortDescription) !== normalizeDescription(productNameAndModel);
   const whatsappUrl = buildWhatsAppUrl(
     productWhatsAppMessage(product.name, product.modelName)
   );
@@ -45,8 +54,8 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             </p>
           )}
         </div>
-        {product.shortDescription && (
-          <p className="mt-1 line-clamp-2 text-sm">{product.shortDescription}</p>
+        {showShortDescription && (
+          <p className="mt-1 line-clamp-2 text-sm">{shortDescription}</p>
         )}
 
         {product.features.length > 0 && (
@@ -71,10 +80,10 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
         </div>
 
         <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
-          <ButtonLink href={`/products/${product.slug}`} variant="outline" size="sm" className="w-full px-2 text-xs md:px-3 md:text-sm">
+          <ButtonLink href={`/products/${product.slug}`} variant="outline" size="sm" className="min-h-11 w-full min-w-0 whitespace-nowrap px-2 text-xs md:px-3 md:text-sm">
             View Details
           </ButtonLink>
-          <ButtonLink href={whatsappUrl} variant="whatsapp" size="sm" className="w-full px-2 text-xs md:px-3 md:text-sm" target="_blank" rel="noopener noreferrer">
+          <ButtonLink href={whatsappUrl} variant="whatsapp" size="sm" className="min-h-11 w-full min-w-0 whitespace-nowrap px-2 text-xs md:px-3 md:text-sm" target="_blank" rel="noopener noreferrer">
             WhatsApp
           </ButtonLink>
         </div>
