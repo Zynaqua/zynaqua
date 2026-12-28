@@ -31,9 +31,9 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           aria-describedby={describedBy}
           rows={4}
           className={cn(
-            "min-h-28 w-full resize-y rounded-lg border border-fieldBorder bg-white px-4 py-2.5 text-charcoal-950 placeholder:text-charcoal-400 transition-colors hover:border-gold-700 focus:border-gold-700 focus:outline-none focus:ring-2 focus:ring-gold-700/40 focus:ring-offset-1 disabled:cursor-not-allowed disabled:bg-charcoal-50 disabled:opacity-70",
+            "min-h-28 w-full resize-y rounded-lg border border-fieldBorder bg-white px-4 py-2.5 text-charcoal-950 placeholder:text-charcoal-400 transition-colors hover:border-gold-700 focus:border-gold-700 focus:outline-none focus:ring-2 focus:ring-gold-700/40 disabled:cursor-not-allowed disabled:bg-charcoal-50 disabled:opacity-70",
             error
-              ? "border-red-400 focus:ring-red-300"
+              ? "border-red-400 hover:border-red-400 focus:border-red-400 focus:ring-red-300"
               : "",
             className
           )}
