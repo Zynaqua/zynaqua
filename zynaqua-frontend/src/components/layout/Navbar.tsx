@@ -4,15 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ButtonLink } from "@/components/ui";
+import { Phone } from "lucide-react";
 import { MobileMenu } from "./MobileMenu";
 import { DemoButton } from "@/components/home/DemoButton";
 import {
+  buildPhoneUrl,
   buildWhatsAppUrl,
   navbarWhatsAppMessage,
 } from "@/lib/whatsapp";
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Home" }, 
   { href: "/products", label: "Products" },
   { href: "/about", label: "About" },
   { href: "/amc", label: "AMC" },
@@ -88,8 +90,8 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-2 md:hidden">
-            <a href="tel:+919227119282" className="flex h-11 w-11 items-center justify-center rounded-full text-sm font-semibold text-charcoal-950" aria-label="Call ZynAqua">
-              <span aria-hidden="true">☎</span>
+            <a href={buildPhoneUrl()} className="flex h-11 w-11 items-center justify-center rounded-full text-sm font-semibold text-charcoal-950" aria-label="Call ZynAqua">
+              <Phone size={20} aria-hidden="true" />
             </a>
             <button
               ref={menuButtonRef}

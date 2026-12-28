@@ -32,7 +32,7 @@ const SOCIAL_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-charcoal-100 bg-charcoal-950 text-charcoal-100">
+    <footer className="border-t border-charcoal-100 bg-charcoal-950 text-charcoal-100 md:pb-20 min-[1312px]:pb-0">
       <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-x-10 gap-y-6 px-4 py-9 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:py-10">
 
         {/* Brand */}
@@ -120,7 +120,7 @@ export function Footer() {
       <div className="border-t border-charcoal-900 px-6 py-3">
         <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-between gap-3 px-4 text-xs text-footer sm:flex-row sm:px-6">
 
-          <p>
+          <p className="text-footer">
             &copy; {new Date().getFullYear()} ZynAqua.
             All rights reserved.
           </p>

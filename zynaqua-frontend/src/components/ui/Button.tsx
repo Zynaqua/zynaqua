@@ -78,15 +78,16 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   const classes = cn(buttonVariants({ variant, size }), className);
   const shouldOpenExternal = external || isExternalHref(href);
+  const shouldOpenNewTab = !/^(tel:|mailto:)/i.test(href);
 
   if (shouldOpenExternal) {
     return (
       <a
         href={href}
         className={classes}
-        target={props.target ?? "_blank"}
-        rel={props.rel ?? "noopener noreferrer"}
         {...props}
+        target={shouldOpenNewTab ? props.target ?? "_blank" : undefined}
+        rel={shouldOpenNewTab ? props.rel ?? "noopener noreferrer" : undefined}
       >
         {children}
       </a>

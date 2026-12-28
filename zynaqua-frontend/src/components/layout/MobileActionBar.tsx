@@ -3,12 +3,14 @@
 import { ButtonLink } from "@/components/ui";
 import { usePathname } from "next/navigation";
 import { DemoButton } from "@/components/home/DemoButton";
+import { CalendarPlus, Phone } from "lucide-react";
 import {
   buildPhoneUrl,
   buildWhatsAppUrl,
   displayPhoneNumber,
   navbarWhatsAppMessage,
 } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function MobileActionBar() {
   const pathname = usePathname();
@@ -23,12 +25,12 @@ export function MobileActionBar() {
       <div className="mx-auto grid max-w-md grid-cols-3 items-center gap-2">
         <ButtonLink
           href={buildPhoneUrl()}
-          variant="ghost"
+          variant="outline"
           size="sm"
           aria-label={`Call ZynAqua at ${displayPhoneNumber()}`}
-          className="flex-col gap-0.5 px-2 text-xs"
+          className="h-12 min-h-12 w-full min-w-0 gap-1 whitespace-nowrap px-1 text-[11px] leading-none"
         >
-          <span aria-hidden="true" className="text-base leading-none">☎</span>
+          <Phone size={16} aria-hidden="true" className="shrink-0" />
           Call
         </ButtonLink>
         <ButtonLink
@@ -36,13 +38,17 @@ export function MobileActionBar() {
           variant="whatsapp"
           size="sm"
           aria-label="Chat with ZynAqua on WhatsApp"
-          className="flex-col gap-0.5 px-2 text-xs"
+          className="h-12 min-h-12 w-full min-w-0 gap-1 whitespace-nowrap px-1 text-[11px] leading-none"
         >
-          <span aria-hidden="true" className="text-base leading-none">⌕</span>
+          <WhatsAppIcon size={16} />
           WhatsApp
         </ButtonLink>
-        <DemoButton variant="primary" size="sm" className="flex-col gap-0.5 px-2 text-xs">
-          <span aria-hidden="true" className="text-base leading-none">＋</span>
+        <DemoButton
+          variant="primary"
+          size="sm"
+          className="h-12 min-h-12 w-full min-w-0 gap-1 whitespace-nowrap px-1 text-[11px] leading-none"
+        >
+          <CalendarPlus size={16} aria-hidden="true" className="shrink-0" />
           Book Demo
         </DemoButton>
       </div>

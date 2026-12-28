@@ -14,8 +14,8 @@ const config: Config = {
         footer: "#A1A1A8",
         fieldBorder: "#9A958D",
         whatsapp: {
-          DEFAULT: "#25D366",
-          dark: "#1FB958",
+          DEFAULT: "#0F766E",
+          dark: "#115E59",
         },
         charcoal: {
           50: "#F7F5F1",
