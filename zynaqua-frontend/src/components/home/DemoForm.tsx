@@ -152,7 +152,7 @@ export function DemoForm({ mode = "inline", onSuccess, onDone }: DemoFormProps) 
               <Input id="city" label="City" placeholder="Surat" autoComplete="address-level2" error={errors.city?.message} {...register("city")} />
               <Textarea id="address" label="Address" placeholder="Flat / House no, street, area" autoComplete="street-address" error={errors.address?.message} {...register("address")} />
               <Input id="email" label="Email (optional)" type="email" placeholder="rahul@example.com" autoComplete="email" error={errors.email?.message} {...register("email")} />
-              {serverError && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{serverError}</p>}
+              {serverError && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{serverError}</p>}
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Button type="button" variant="ghost" onClick={() => setStep(1)} className="sm:flex-1">Back</Button>
                 <Button type="submit" className="sm:flex-1" isLoading={submitState === "submitting"}>Submit</Button>

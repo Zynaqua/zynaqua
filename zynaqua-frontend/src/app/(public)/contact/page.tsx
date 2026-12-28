@@ -19,7 +19,7 @@ const CONTACT_DETAILS = [
 ];
 
 const SOCIAL_LINKS = [
-  { label: "WhatsApp", href: "https://wa.me/919227119282" },
+  { label: "WhatsApp", href: buildWhatsAppUrl() },
   { label: "Facebook", href: "https://www.facebook.com/share/1EKBFQ5JLR/" },
   { label: "Instagram", href: "https://www.instagram.com/zynaqua?stkn=dHJyODR3MXZ6a2ds" },
 ];
@@ -44,7 +44,7 @@ export default function ContactPage() {
                   href={detail.href}
                   target={detail.href.startsWith("http") ? "_blank" : undefined}
                   rel={detail.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="mt-1 block text-lg font-semibold text-charcoal-950 hover:text-gold-700"
+                  className="mt-1 flex min-h-11 items-center text-lg font-semibold text-charcoal-950 hover:text-gold-700"
                 >
                   {detail.value}
                 </a>
@@ -65,7 +65,7 @@ export default function ContactPage() {
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border border-charcoal-100 px-4 py-2 text-center text-sm font-medium text-charcoal-700 hover:bg-charcoal-50"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-charcoal-100 px-4 py-2 text-center text-sm font-medium text-charcoal-700 hover:bg-charcoal-50"
             >
               {social.label}
             </a>

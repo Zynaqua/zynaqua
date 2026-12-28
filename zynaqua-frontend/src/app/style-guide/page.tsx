@@ -13,9 +13,13 @@ import {
   Textarea,
 } from "@/components/ui";
 import { LEAD_STATUS_META } from "@/lib/status";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { notFound } from "next/navigation";
 import { SheetDemo } from "./SheetDemo";
 
 export default function StyleGuidePage() {
+  if (process.env.NODE_ENV === "production") notFound();
+
   return (
     <div className="space-y-12">
       <Section tone="warm" containerClassName="max-w-4xl">
@@ -41,7 +45,7 @@ export default function StyleGuidePage() {
             <Button isLoading loadingText="Saving">Loading</Button>
             <Button disabled>Disabled</Button>
             <ButtonLink href="/products" variant="outline">Internal link</ButtonLink>
-            <ButtonLink href="https://wa.me/9227119282" variant="whatsapp">External link</ButtonLink>
+            <ButtonLink href={buildWhatsAppUrl()} variant="whatsapp">External link</ButtonLink>
           </div>
         </section>
 

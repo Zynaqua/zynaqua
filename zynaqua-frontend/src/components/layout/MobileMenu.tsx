@@ -16,18 +16,50 @@ interface MobileMenuProps {
 
 export function MobileMenu({ isOpen, onClose, links, pathname, triggerRef }: MobileMenuProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
+    const desktopBreakpoint = window.matchMedia("(min-width: 1024px)");
+    if (desktopBreakpoint.matches) {
+      onClose();
+      return;
+    }
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+    const handleBreakpointChange = (event: MediaQueryListEvent) => {
+      if (event.matches) onClose();
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusable = menuRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable?.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    desktopBreakpoint.addEventListener("change", handleBreakpointChange);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      desktopBreakpoint.removeEventListener("change", handleBreakpointChange);
       document.removeEventListener("keydown", handleKeyDown);
       triggerRef.current?.focus();
     };
@@ -36,14 +68,14 @@ export function MobileMenu({ isOpen, onClose, links, pathname, triggerRef }: Mob
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 md:hidden">
+    <div className="fixed inset-0 z-50 lg:hidden">
       <div
         className="absolute inset-0 bg-charcoal-950/40"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Mobile navigation" className="absolute right-0 top-0 h-full w-[min(86%,24rem)] overflow-y-auto bg-white p-6 shadow-elevated">
+      <div ref={menuRef} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Mobile navigation" className="absolute right-0 top-0 h-full w-[min(86%,24rem)] overflow-y-auto bg-white p-6 shadow-elevated">
         <div className="mb-8 flex items-center justify-between">
           <span className="text-lg font-extrabold text-charcoal-950">
             Zyn<span className="text-gold-500">Aqua</span>
@@ -75,7 +107,15 @@ export function MobileMenu({ isOpen, onClose, links, pathname, triggerRef }: Mob
         </ul>
 
         <div className="mt-6">
-          <DemoButton className="mb-3 w-full">Book Free Demo</DemoButton>
+          <DemoButton
+            className="mb-3 w-full"
+            onClick={() => {
+              triggerRef.current?.focus();
+              onClose();
+            }}
+          >
+            Book Free Demo
+          </DemoButton>
           <ButtonLink
             href={buildWhatsAppUrl(navbarWhatsAppMessage())}
             variant="whatsapp"

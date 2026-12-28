@@ -63,7 +63,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop navigation */}
-          <ul className="hidden items-center gap-8 md:flex">
+          <ul className="hidden items-center gap-8 lg:flex">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
@@ -82,14 +82,14 @@ export function Navbar() {
           </ul>
 
           {/* Desktop WhatsApp */}
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             <DemoButton size="sm">Book Free Demo</DemoButton>
             <ButtonLink href={buildWhatsAppUrl(navbarWhatsAppMessage())} variant="whatsapp" size="sm" target="_blank" rel="noopener noreferrer">
               WhatsApp Us
             </ButtonLink>
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <a href={buildPhoneUrl()} className="flex h-11 w-11 items-center justify-center rounded-full text-sm font-semibold text-charcoal-950" aria-label="Call ZynAqua">
               <Phone size={20} aria-hidden="true" />
             </a>

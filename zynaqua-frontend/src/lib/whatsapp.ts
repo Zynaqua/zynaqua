@@ -8,10 +8,23 @@ if (!WHATSAPP_NUMBER && typeof window !== "undefined") {
   );
 }
 
+function businessWhatsAppNumber(): string {
+  const digits = (WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
+  const nationalNumber = digits.replace(/^(?:91)+/, "");
 
-export function buildWhatsAppUrl(message: string): string {
-  const encoded = encodeURIComponent(message);
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+  if (nationalNumber.length !== 10) {
+    throw new Error(
+      "NEXT_PUBLIC_WHATSAPP_NUMBER must contain a 10-digit Indian number, optionally prefixed with 91."
+    );
+  }
+
+  return `91${nationalNumber}`;
+}
+
+export function buildWhatsAppUrl(message?: string): string {
+  const number = businessWhatsAppNumber();
+  const url = `https://wa.me/${number}`;
+  return message === undefined ? url : `${url}?text=${encodeURIComponent(message)}`;
 }
 
 export function buildPhoneUrl(mobile?: string): string {
